@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millfield Biker Club - Trolley</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0066cc;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #eee;
+            background-color: #141301;
+        }
+
+        header a, footer a { 
+            color: #f4f4f4; 
+        }
+
+        header a:hover, footer a:hover { 
+            color: #e8c547; 
+        }
+
+        .logoArea { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+
+        .logoImg { 
+            height: 50px; 
+            width: auto; 
+            display: block; 
+        }
+
+        .companyName {
+            font-family: 'Anton', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #f4f4f4;
+            padding: 0 10px;
+            line-height: 1;
+        }
+
+        .main-nav { 
+            display: flex; 
+            gap: 25px; 
+        }
+
+        .main-nav a {
+            font-size: 14px; 
+            padding-bottom: 5px; 
+        }
+
+        /* Footer */
+        footer { 
+            background-color: #141301; 
+            padding: 20px; 
+            text-align: center; 
+            margin-top: auto; 
+        }
+
+        footer nav { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+        }
+
+        footer nav a { 
+            font-size: 14px; 
+        }
+
+        /*  Banner  */
+        .shopBanner {
+            position: relative;
+            width: 100%;
+            height: 80px;
+            background-color: #373F51;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            color: #fff;
+        }
+
+        .shopBanner h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 32px;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .trolleyIcon { 
+            height: 40px; 
+            width: auto; 
+            cursor: pointer; 
+            display: block; 
+        }
+
+        /*  Main Content  */
+        .trolleyMain {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* Trolley Grid */
+        .trolleyGrid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .trolleyItem {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .trolleyItemImg {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+
+        .trolleyItem h3 {
+            font-size: 16px;
+            font-weight: normal;
+            color: #333;
+        }
+
+        /* Empty Trolley Message */
+        .emptyMessage {
+            display: none;
+            text-align: center;
+            font-size: 20px;
+            color: #666;
+            margin: 50px 0;
+        }
+
+         /* Total Bar */
+        .totalBarWrapper {
+            background-color: #B7B5B3; /* Full width background */
+            width: 100%;
+            padding: 20px 0;
+            margin-top: 20px;
+        }
+
+        .totalBarInner {
+            max-width: 1200px; /* Keeps text aligned with the grid */
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .totalBarInner span:last-child {
+            font-size: 28px;
+        }
+
+        /*  Payment Button Area  */
+        .paymentWrapper {
+            max-width: 1200px; /* Keeps button aligned with the grid */
+            margin: 20px auto 40px auto; /* Added bottom margin so it doesn't hit the footer */
+            padding: 0 40px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .submitPaymentBtn {
+            background-color: #B80C09;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: background-color 0.2s;
+        }
+
+        .submitPaymentBtn:hover {
+            background-color: #990a08;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .trolleyGrid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .trolleyGrid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .trolleyGrid { grid-template-columns: 1fr; }
+            .totalBar { font-size: 20px; }
+            .totalBar span:last-child { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Navigation -->
+        <header>
+            <div class="logoArea">
+                <img src="images/BikeIcon.png" alt="Millfield Biker Club Logo" class="logoImg">
+                <div class="companyName">Millfield Biker Club</div>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="merchandise.html" class="active">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="#">News and Events</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Banner -->
+        <div class="shopBanner">
+            <h1>Trolley</h1>
+            <img src="Images/Merchandise/trolley.png" alt="Shopping Trolley" class="trolleyIcon">
+        </div>
+
+            <!-- Main Content -->
+        <section class="trolleyMain">
+            
+            <!-- Empty State -->
+            <div id="emptyMessage" class="emptyMessage">
+                Your trolley is currently empty.<br><br>
+                <a href="shop.html" style="color: #B80C09; font-weight: bold; text-decoration: underline;">Go Shopping</a>
+            </div>
+
+            <!-- Trolley Items Grid -->
+            <div class="trolleyGrid" id="trolleyGallery"></div>
+
+        </section>
+
+        <!-- Total and Payment -->
+        <div id="paymentSection" style="width: 100%;">
+            
+            <!-- Full width grey background -->
+            <div class="totalBarWrapper">
+                <!-- Inner container keeps the text aligned with the page -->
+                <div class="totalBarInner">
+                    <span>TOTAL:</span>
+                    <span id="trolleyTotal">£0.00</span>
+                </div>
+            </div>
+
+            <!-- Button container aligned right -->
+            <div class="paymentWrapper">
+                <button id="submitPaymentBtn" class="submitPaymentBtn">Submit Payment</button>
+            </div>
+
+        </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="merchandise.html">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="newsAndEvents.html">News and Events</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </footer>
+    </div>
+
+    <!-- Load trolley logic -->
+    <script src="mainTrolley.js"></script>
+
+</body>
+</html>

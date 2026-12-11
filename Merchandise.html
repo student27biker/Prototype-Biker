@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchandise</title>
+
+    <!--For the font in header-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+    <!-- CSS Styling -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0066cc;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #eee;
+            background-color: #141301;
+        }
+
+        header a,
+        footer a {
+            color: #f4f4f4;
+        }
+
+        header a:hover,
+        footer a:hover {
+            color: #e8c547;
+        }
+
+        header .main-nav a.active {
+            border-bottom: 2px solid #f4f4f4;
+        }
+
+        .logoArea {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logoImg {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .companyName {
+            font-family: 'Anton', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #f4f4f4;
+            padding: 0 10px;
+            line-height: 1;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .main-nav a {
+            font-size: 14px;
+            padding-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #141301;
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        footer nav a {
+            font-size: 14px;
+        }
+
+                /* --- Banner --- */
+        .merchWrapper {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .bannerImg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .merchOverlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(20, 19, 1, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 40px;
+        }
+
+        .merchOverlay h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 36px;
+            font-weight: normal;
+            color: #f4f4f4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .shopAllBtn {
+            align-self: flex-end;
+            background-color: #B80C09;
+            color: #fff;               
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .shopAllBtn:hover {
+            background-color: #990a08;
+        }
+
+        /* Search Bar */
+        .searchSection {
+            padding: 20px 40px;
+            background-color: #B80C09;
+        }
+
+        .searchBar {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: block;
+            padding: 10px 15px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            font-size: 14px;
+            /* Separated background color and image so the white stays */
+            background-color: #fff;
+            background-position: right 15px center;
+            background-size: 16px;
+        }
+
+        /* Product Rows */
+        .merchRow { 
+            padding: 30px 40px; 
+        }
+
+        .merchRow.dark  { 
+            background-color: #B7B5B3; 
+        }
+
+        .merchRow.light { 
+            background-color: #E5E7E6; 
+        }
+
+        .merchGrid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .merchCards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .productCard {
+            background-color: #fff;
+            color: #333;
+            flex: 1;
+            min-width: 200px;
+            max-width: 260px;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .merchCardImg {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .productCard h3 {
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin: 0;
+            color: #333;
+        }
+
+        .categoryBtn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 160px;
+            min-height: 160px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            text-align: center;
+            box-sizing: border-box;
+            padding: 15px;
+            flex-shrink: 0;
+            transition: background-color 0.2s, color 0.2s;
+            background-color: #B80C09; 
+            color: #fff;
+            border: 1px solid #B80C09;
+        }
+
+        .dark .categoryBtn  { 
+            color: #fff; border: 
+            1px solid #fff; 
+        }
+
+        .dark .categoryBtn:hover  { 
+            background-color: #990a08; 
+        }
+
+        .light .categoryBtn { 
+            color: #333; border: 
+            1px solid #999; 
+        }
+
+        .light .categoryBtn:hover { 
+            background-color: #333; 
+            color: #fff; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header Navigation -->
+        <header>
+            <div class="logoArea">
+                <img src="images/BikeIcon.png" alt="Millfield Biker Club Logo" class="logoImg">
+                <div class="companyName">Millfield Biker Club</div>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="merchandise.html" class="active">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="#">News and Events</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+
+               <!-- Merchandise with Overlay -->
+        <div class="merchWrapper">
+            <img src="Images/Merchandise/merchBanner.webp" alt="Merchandise banner" class="bannerImg">
+            <div class="merchOverlay">
+                <h1>Merchandise</h1>
+                <a href="merchShop.html" class="shopAllBtn">Shop All</a>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <section class="searchSection">
+            <input type="text" class="searchBar" placeholder="Search">
+        </section>
+
+        <!-- Helmets Row (dark) -->
+        <section class="merchRow dark">
+            <div class="merchGrid">
+                <div class="merchCards" id="helmetsGallery"></div>
+                <a href="merchShop.html?category=helmets" class="categoryBtn">Shop Helmets</a>
+            </div>
+        </section>
+
+        <!-- Badges Row (light) -->
+        <section class="merchRow light">
+            <div class="merchGrid">
+                <div class="merchCards" id="badgesGallery"></div>
+                <a href="merchShop.html?category=badges" class="categoryBtn">Shop Badges</a>
+            </div>
+        </section>
+
+        <!-- Gloves Row (dark) -->
+        <section class="merchRow dark">
+            <div class="merchGrid">
+                <div class="merchCards" id="glovesGallery"></div>
+                <a href="merchShop.html?category=gloves" class="categoryBtn">Shop Gloves</a>
+            </div>
+        </section>
+    
+        <!-- Footer -->
+        <footer>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="merchandise.html">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="newsAndEvents.html">News and Events</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </footer>
+
+    </div>
+
+        <!-- Loading the mock database -->
+    <script src="merch.js"></script>
+    
+    <!-- loading the rendering logic -->
+    <script src="mainMerch.js"></script>
+
+</body>
+</html>

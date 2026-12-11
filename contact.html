@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millfield Biker Club - Contact</title>
+
+    <!--For the font in header-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0066cc;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #eee;
+            background-color: #141301;
+        }
+
+        header a, footer a {
+            color: #f4f4f4;
+        }
+
+        header a:hover, footer a:hover {
+            color: #e8c547;
+        }
+
+        header .main-nav a.active {
+            border-bottom: 2px solid #f4f4f4;
+        }
+
+        .logoArea {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logoImg {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .companyName {
+            font-family: 'Anton', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #f4f4f4;
+            padding: 0 10px;
+            line-height: 1;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .main-nav a {
+            font-size: 14px;
+            padding-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #141301;
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        footer nav a {
+            font-size: 14px;
+        }
+
+        /* Banner */
+        .bannerWrapper {
+            position: relative;
+            width: 100%;
+            height: 80px;
+            background-color: #373F51;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .bannerWrapper h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 36px;
+            font-weight: normal;
+            color: #f4f4f4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Main Content Area */
+        .contactMain {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        .contactMain h2 {
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        /*  Map  */
+        .mapWrapper {
+            width: 100%;
+            height: 400px;
+            border: 1px solid #ccc;
+            margin-bottom: 0;
+        }
+
+        .mapWrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /*  Contact Info Bar */
+        .contactInfoBar {
+            background-color: #B7B5B3;
+            color: #fff;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        /*  Form Section */
+        .formSection {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .formSection h2 {
+            margin-bottom: 25px;
+        }
+
+        .formGroup {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .formGroup label {
+            width: 250px; /* Fixed width for labels to align inputs */
+            font-size: 16px;
+            font-weight: bold;
+            padding-top: 8px; /* Align text with input text */
+        }
+
+        .formGroup input,
+        .formGroup select,
+        .formGroup textarea {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #999;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .formGroup textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Submit Button Area */
+        .submitWrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+                .submitBtn {
+            background-color: #B80C09;
+            color: #fff;               /* Changed text color to white */
+            border: 1px solid #B80C09; /* Changed border to match the red background */
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;         /* Added bold to match the service buttons */
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submitBtn:hover {
+            background-color: #990a08;
+        }
+
+        /* Success Message */
+        .successMessage {
+            display: none; /* Hidden by default */
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header Navigation -->
+        <header>
+            <div class="logoArea">
+                <img src="images/BikeIcon.png" alt="Millfield Biker Club Logo" class="logoImg">
+                <div class="companyName">Millfield Biker Club</div>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="merchandise.html">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="newsAndEvents.html">News and Events</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Banner -->
+        <div class="bannerWrapper">
+            <h1>Contact</h1>
+        </div>
+
+        <div class="contactMain">
+            <h2>Where to Find Us...</h2>
+            
+            <!-- Interactive Map OpenStreetMap -->
+            <div class="mapWrapper">
+                <!-- change the location by finding spot on openstreetmap.org, clicking Share - HTML, and pasting the new iframe here -->
+                <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-6.25%2C54.45%2C-5.65%2C54.75&amp;layer=mapnik" style="border: 1px solid black"></iframe>
+            </div>
+
+            <!-- Contact Info Bar -->
+            <div class="contactInfoBar">
+                <span>Our Phone Number: 07324541634</span>
+                <span>Our Email: millfieldbikersclub@bikes.com</span>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="formSection">
+                <h2>Or Fill In Our Form...</h2>
+                
+                <!-- Success Message,Hidden by Default -->
+                <div id="successMessage" class="successMessage">
+                    Thank you! Your enquiry has been submitted successfully.
+                </div>
+
+                <form id="contactForm">
+                    <div class="formGroup">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" required>
+                    </div>
+
+                    <div class="formGroup">
+                        <label for="contactMethod">Preferred Method<br>of Contact:</label>
+                        <select id="contactMethod">
+                            <option value="Phone">Phone</option>
+                            <option value="Email">Email</option>
+                        </select>
+                    </div>
+
+                    <div class="formGroup">
+                        <label for="contactDetails">Contact Details:</label>
+                        <input type="text" id="contactDetails" required>
+                    </div>
+
+                    <div class="formGroup">
+                        <label for="enquiry">Enquiry:</label>
+                        <textarea id="enquiry" required></textarea>
+                    </div>
+
+                    <div class="submitWrapper">
+                        <button type="submit" class="submitBtn">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="merchandise.html">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="newsAndEvents.html">News and Events</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </footer>
+
+    </div>
+
+    <!-- Link to the external JavaScript file -->
+    <script src="mainContact.js"></script>
+
+</body>
+</html>

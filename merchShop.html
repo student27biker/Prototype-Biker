@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millfield Biker Club - Shop</title>
+
+    <!--For the font in header-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0066cc;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #eee;
+            background-color: #141301;
+        }
+
+        header a, footer a {
+            color: #f4f4f4;
+        }
+
+        header a:hover, footer a:hover {
+            color: #e8c547;
+        }
+
+        .logoArea {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logoImg {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .companyName {
+            font-family: 'Anton', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #f4f4f4;
+            padding: 0 10px;
+            line-height: 1;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .main-nav a {
+            font-size: 14px;
+            padding-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #141301;
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        footer nav a {
+            font-size: 14px;
+        }
+
+        /* Shop Banner */
+        .shopBanner {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            background-color: #373F51;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            color: #fff;
+        }
+
+        .shopBanner h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 32px;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .trolleyIcon {
+            height: 40px; /* Adjust to change the image size */
+            width: auto;
+            cursor: pointer;
+            display: block;
+        }
+
+        /* Search Filter Sort bar */
+        .controlsBar {
+            display: flex;
+            padding: 20px 40px;
+            gap: 15px;
+            background-color: #B80C09;
+            border-bottom: 1px solid #eee;
+        }
+
+        .searchInput {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            font-size: 14px;
+            background-color: #fff; 
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>');
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+        }
+
+        .dropdown {
+            padding: 10px 15px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            font-size: 14px;
+            background-color: #fff;
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        /* Product Grid */
+        .shopSection {
+            background-color: #B7B5B3;
+            padding: 40px;
+            min-height: 500px;
+        }
+
+        .shopGrid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+     
+        .shopCard {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .shopCardImg {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .shopCard h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        /* the price */
+        .shopPrice {
+            font-size: 18px;
+            font-weight: bold;
+            color: #B80C09; 
+            margin-bottom: 10px;
+        }
+
+        /* truncate the text */
+        .shopDesc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+            /* To cut off the text after 3 lines and add ... */
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .shopGrid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .shopGrid { grid-template-columns: repeat(2, 1fr); }
+            .controlsBar { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .shopGrid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header Navigation -->
+        <header>
+            <div class="logoArea">
+                <img src="images/BikeIcon.png" alt="Millfield Biker Club Logo" class="logoImg">
+                <div class="companyName">Millfield Biker Club</div>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="merchandise.html" class="active">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="#">News and Events</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Shop Banner -->
+        <div class="shopBanner">
+            <h1 id="pageTitle">Search Results</h1>
+            <img src="Images/Merchandise/trolley.png" alt="Shopping Trolley" class="trolleyIcon">
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="controlsBar">
+            <input type="text" id="searchInput" class="searchInput" placeholder="Search">
+            
+            <select id="filterSelect" class="dropdown">
+                <option value="all">Filter: All</option>
+                <option value="helmets">Helmets</option>
+                <option value="badges">Badges</option>
+                <option value="gloves">Gloves</option>
+                <option value="handlebars">Handlebars</option>
+                <option value="clothes">Clothes</option>
+            </select>
+
+            <select id="sortSelect" class="dropdown">
+                <option value="newest">Sort: Newest</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+            </select>
+        </div>
+
+        <!-- Product Grid -->
+        <section class="shopSection">
+            <div class="shopGrid" id="productGallery"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="merchandise.html">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="newsAndEvents.html">News and Events</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </footer>
+
+    </div>
+
+    <!--Load database and logic -->
+    <script src="merch.js"></script>
+    <script src="mainShop.js"></script>
+
+</body>
+</html>

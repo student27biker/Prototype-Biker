@@ -1,0 +1,471 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millfield Biker Club</title>
+
+    <!--For the font in header-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+    <!-- CSS Styling -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0066cc; /* Blue links */
+        }
+
+        /*Container spans full browser width */
+        .container {
+            width: 100%;
+            margin: 0;
+        }
+
+        /* Constrain the readable text, keep backgrounds full-bleed for wide monitors*/
+        .content-offset,
+        .bikesSection > p,
+        .bikesSection > h2,
+        .bikesSection .bike-grid {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #eee;
+            background-color: #141301;
+        }
+
+        /*Keeping the text on the header and footer light*/
+        header a,
+        footer a {
+            color: #f4f4f4;  
+            /*Changes colour on hover*/       
+        }
+
+        header a:hover,
+        footer a:hover {
+            color: #e8c547;
+        }
+
+        /* Keep the active page underline visible */
+        header .main-nav a.active {
+            border-bottom: 2px solid #f4f4f4;
+        }
+
+        .logoArea {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logoImg {
+            height: 50px;     
+            width: auto;
+            display: block;
+        }
+
+        .companyName {
+            font-family: 'Anton', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #f4f4f4;
+            padding: 0 10px;
+            line-height: 1;
+        }
+
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+        }
+
+            .main-nav a {
+                font-size: 14px;
+                padding-bottom: 5px;
+            }
+
+                .main-nav a.active {
+                    border-bottom: 2px solid #0066cc;
+                }
+
+        /* Welcome Section */
+        /* The wrapper keeps everything together */
+        .welcomeWrapper {
+            position: relative; /*anchor for the absolute text */
+            width: 100%;
+            height: 600px; 
+            overflow: hidden;
+        }
+
+        /*image fills the wrapper */
+        .welcomeImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Stops the image from stretching */
+            display: block;
+        }
+
+        /* The text container floating on top */
+        .welcomeOverlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Adds a dark tint so white text is easy to read over the photo */
+            background: rgba(20, 19, 1, 0.6); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Centers text vertically */
+            padding: 40px;
+        }
+
+        /* Welcome Text Styling */
+        .welcomeOverlay h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 48px; /* Larger since it's over a big image */
+            font-weight: normal;
+            color: #f4f4f4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            max-width: 1200px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Intro Paragraph Styling */
+        .introText {
+            max-width: 1200px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            color: #f4f4f4;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .introText p {
+            margin-bottom: 15px;
+        }
+
+        /* Club's Values Section */
+        .valuesSection {
+            background-color: #B7B5B3;
+            color: #333; /* Dark text so it's readable on the light background */
+            border-top: 2px solid #fff; 
+        }
+
+        /* Flexbox container to put image left, text right */
+        .valuesContainer {
+            display: flex;
+            align-items: center; 
+            width: 100%;
+        }
+
+        /* The Square Image */
+        .valuesImage {
+            width: 400px;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        /* The Text Area */
+        .valuesText {
+            flex: 1; /* Takes up the remaining space */
+            padding: 40px 40px 40px 60px; /* Padding only on the text side */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Vertically centers the text */
+            text-align: left;
+        }
+
+        .valuesText h2 {
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .valuesText p {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 800px; /* Prevents the text from stretching too far on huge screens */
+        }
+
+        .content-offset {
+            padding: 0 40px 30px 20%; /* Offsets the text to the right */
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Club's History Section */
+        .historySection {
+            background-color: #E5E7E6;
+            color: #333;
+            border-top: 2px solid #fff; /* Keeps the white separator line consistent */
+        }
+
+        /* Flexbox container to put text left, image right */
+        .historyContainer {
+            display: flex;
+            align-items: center; /* Centers the text vertically */
+            width: 100%;
+        }
+
+        /* The Text Area */
+        .historyText {
+            flex: 1; /* Takes up the remaining space */
+            padding: 40px 60px 40px 40px; /* Padding on the left and right */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end; /* Aligns the text block to the right */
+            text-align: right;     /* Forces the text itself to align right */
+        }
+
+        .historyText h2 {
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .historyText p {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 800px; /* Prevents text from stretching too far */
+        }
+
+        /* The Image */
+        .historyImage {
+            width: 400px;
+            height: 250px; 
+            object-fit: cover; /* Stops the image from squishing */
+            display: block;
+            flex-shrink: 0; /* Prevents the image from squishing on small screens */
+        }
+
+        /*  Registered Bikes Section */
+        .bikesSection {
+            background-color: #B80C09; /* The red background */
+            color: #fff;
+            padding: 30px 40px;
+        }
+
+        .bikesSection h2 {
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .bikesSection > p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* The container holding the 4 cards */
+        .bikeGrid {
+            display: flex;
+            justify-content: center; /* Centers the 4 cards */
+            gap: 20px; /* Space between cards */
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap; /* Allows cards to wrap on smaller screens */
+        }
+
+        /* The individual white cards */
+        .bikeCard {
+            background-color: #fff; 
+            color: #333;
+            flex: 1;
+            min-width: 220px; /* Prevents them from getting too squished */
+            max-width: 280px;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Adds a nice shadow */
+        }
+
+        /* The image inside the card */
+        .bikeImage {
+            width: 100%;
+            height: 180px;
+            object-fit: cover; /* Keeps the image from squishing */
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        /* The text inside the card */
+        .bikeCard h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .bikeCard p {
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #141301;
+            padding: 20px;
+            text-align: center;
+        }
+
+            footer nav {
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+            }
+
+                footer nav a {
+                    font-size: 14px;
+                }
+    </style>
+</head>
+
+<!-- HTML Begins-->
+<body>
+
+    <div class="container">
+
+        <!--Header Navigation -->
+        <header>
+            <div class="logoArea">
+                <img src="images/BikeIcon.png" alt="Millfield Biker Club Logo" class="logoImg">
+                <div class="companyName">Millfield Biker Club</div>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="merchandise.html">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="newsAndEvents.html">News and Events</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Welcome Section with Overlay Text -->
+        <div class="welcomeWrapper">
+    
+        <!-- The Image -->
+        <img src="Images/Home/TwoBikesWide.webp" alt="Two motorcycles driving by mountains" class="welcomeImage">
+    
+        <!-- The Text that sits on top -->
+        <div class="welcomeOverlay">
+            <h1>Welcome to the Millfield Biker Club</h1>
+        
+            <div class="introText">
+                <p>
+                    The club's mission statement - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tincidunt suscipit orci hendrerit malesuada id et tellus.<br>
+                    Ut rutrum quam eget enim ultricies sodales. Quisque efficitur erat a volutpat tristique.
+                </p>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tincidunt suscipit orci hendrerit malesuada id et tellus.<br>
+                    Ut rutrum quam eget enim ultricies sodales. Quisque efficitur erat a volutpat tristique.
+                </p>
+            </div>
+        </div>
+    
+    </div>
+
+        <!-- Club's Values Section -->
+        <section class="valuesSection">
+            <div class="valuesContainer">
+        
+            <!-- Square Image touching the left -->
+            <img src="Images/Home/GroupBikers.webp" alt="Group of Millfield bikers" class="valuesImage">
+        
+            <!-- Text Wrapper -->
+            <div class="valuesText">
+                <h2>Club's Values</h2>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tincidunt suscipit orci hendrerit malesuada id et tellus.<br>
+                    Ut rutrum quam eget enim ultricies sodales. Quisque efficitur erat a volutpat tristique.
+                </p>
+            </div>
+        
+        </div>
+    </section>
+
+    <!-- Club's History Section -->
+    <section class="historySection">
+        <div class="historyContainer">
+
+            <!-- Text Wrapper -->
+            <div class="historyText">
+                <h2>Club's History</h2>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tincidunt suscipit orci hendrerit malesuada id et tellus.<br>
+                    Ut rutrum quam eget enim ultricies sodales. Quisque efficitur erat a volutpat tristique.
+                </p>
+            </div>
+
+            <!-- Image touching the right -->
+            <img src="Images/Home/HistoricBiker.webp" alt="Historic Millfield biker" class="historyImage">
+
+        </div>
+    </section>
+
+    <!-- Registered Bikes Section -->
+    <section class="bikesSection">
+        <h2>Recently Registered Bikes</h2>
+        <p>Here are the latest motorcycles to join the Club.</p>
+
+        <!-- JavaScript will inject the bikes in here -->
+        <div class="bikeGrid" id="bikeGallery"></div>
+    </section>
+
+    <!-- Footer -->
+            <footer>
+                <nav>
+                    <a href="index.html">Home</a>
+                    <a href="merchandise.html">Merchandise</a>
+                    <a href="services.html">Services</a>
+                    <a href="newsAndEvents.html">News and Events</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </footer>
+
+    </div>
+
+
+<!-- Link to the external JavaScript files -->
+<script src="bikes.js"></script>
+<script src="main.js"></script> <!-- We will create this next -->
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millfield Biker Club - Item Details</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0066cc;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #eee;
+            background-color: #141301;
+        }
+
+        header a, footer a { 
+            color: #f4f4f4; 
+        }
+
+        header a:hover, footer a:hover { 
+            color: #e8c547; 
+        }
+
+        .logoArea { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+
+        .logoImg { 
+            height: 50px; 
+            width: auto; 
+            display: block; 
+        }
+
+        .companyName {
+            font-family: 'Anton', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #f4f4f4;
+            padding: 0 10px;
+            line-height: 1;
+        }
+
+        .main-nav { 
+            display: flex; 
+            gap: 25px; 
+        }
+
+        .main-nav a { 
+            font-size: 14px; 
+            padding-bottom: 5px; 
+        }
+
+        /* Footer */
+        footer { 
+            background-color: #141301; 
+            padding: 20px; 
+            text-align: center; 
+        }
+
+        footer nav { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+        }
+
+        footer nav a { 
+            font-size: 14px; 
+        }
+
+        /* Banner */
+        .shopBanner {
+            position: relative;
+            width: 100%;
+            height: 80px;
+            background-color: #373F51;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            color: #fff;
+        }
+
+        .shopBanner h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 32px;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .trolleyIcon { 
+            height: 40px; 
+            width: auto; 
+            cursor: pointer; 
+            display: block; 
+        }
+
+        /* Item Content */
+        .itemMain {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        .itemMain h2 {
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .itemLayout {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .itemImageContainer {
+            width: 500px;
+            height: 400px;
+            flex-shrink: 0;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+
+        .itemImageContainer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .itemDetails {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detailRow {
+            display: flex;
+            font-size: 18px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .detailLabel {
+            width: 200px;
+            font-weight: normal;
+        }
+
+        .detailValue {
+            font-weight: normal;
+        }
+
+        .priceRow {
+            margin-top: -10px;
+        }
+
+        .priceValue {
+            font-weight: bold;
+            color: #B80C09;
+            font-size: 22px;
+        }
+
+        .descriptionBlock {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        /* Action Bar */
+        .actionBar {
+            background-color: #B7B5B3;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 40px;
+        }
+
+        .addToTrolleyBtn {
+            background-color: #B80C09;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: normal;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .addToTrolleyBtn:hover {
+            background-color: #990a08;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .itemLayout { flex-direction: column; }
+            .itemImageContainer { width: 100%; height: auto; aspect-ratio: 1/1; }
+            .detailRow { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Navigation -->
+        <header>
+            <div class="logoArea">
+                <img src="images/BikeIcon.png" alt="Millfield Biker Club Logo" class="logoImg">
+                <div class="companyName">Millfield Biker Club</div>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="merchandise.html" class="active">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="#">News and Events</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Banner -->
+        <div class="shopBanner">
+            <h1>Item Details</h1>
+            <a href="trolley.html">
+                <img src="Images/Merchandise/trolley.png" alt="Shopping Trolley" class="trolleyIcon">
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <section class="itemMain">
+            <h2 id="itemHeader">Loading...</h2>
+            
+            <div class="itemLayout">
+                <!-- Image -->
+                <div class="itemImageContainer">
+                    <img id="itemImg" src="" alt="Image of item">
+                </div>
+
+                <!-- Details -->
+                <div class="itemDetails">
+                    <div class="detailRow">
+                        <span class="detailLabel">Item Name:</span>
+                        <span class="detailValue" id="itemName"></span>
+                    </div>
+                    <div class="detailRow">
+                        <span class="detailLabel">Item Category:</span>
+                        <span class="detailValue" id="itemCategory" style="text-transform: capitalize;"></span>
+                    </div>
+                    <!-- Price goes directly below category -->
+                    <div class="detailRow priceRow">
+                        <span class="detailLabel">Item Price:</span>
+                        <span class="priceValue" id="itemPrice"></span>
+                    </div>
+                    
+                    <div class="descriptionBlock">
+                        <span class="detailLabel" style="width: auto; border: none; padding: 0;">Item Description:</span>
+                        <p id="itemDesc"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add to Trolley Action Bar -->
+        <div class="actionBar">
+            <button id="addToTrolleyBtn" class="addToTrolleyBtn">Add to Trolley</button>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="merchandise.html">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="newsAndEvents.html">News and Events</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </footer>
+    </div>
+
+    <!-- Load database and logic -->
+    <script src="merch.js"></script>
+    <script src="mainItem.js"></script>
+
+</body>
+</html>
